@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link rel='stylesheet'href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel='stylesheet'href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+</head>
+<body>
+        <section class="wrapper">
+            <header>
+               
+                <h1>
+                    <a href="/"><img src="{% static 'assets/Logo.svg' %}" alt="logo-image" /></a>
+                </h1>
+
+                <ul class="left">
+                     <li><a class="menu-list active_menu">Shop</a></li>
+                    <li><a class="menu-list" href="{% url 'category' 'men' %}">Men</a></li> 
+                    <li><a class="menu-list" href="{% url 'category' 'women' %}">Women</a></li>
+                    <li><a class="menu-list" href="{% url 'category' 'combos' %}">Combos</a></li>
+                    <li><a class="menu-list" href="{% url 'category' 'joggers' %}">Joggers</a></li>  
+                </ul>
+                <div class="center">
+                   
+                      <form class="form" action="{% url 'search' %}" method="get">
+                        <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
+                        <input type="text" name="q" placeholder="Search">
+                    </form>
+                </div>
+                <div class="right">
+                      {% if request.user.is_authenticated %}
+                    <span><a href="{% url 'wishlist_view' %}"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a></span>
+                    {% else %}
+                    <span><a href="/"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a></span>
+                    {% endif %}
+
+
+                    {% if request.user.is_authenticated %}
+                    <span class="acc" style="display: flex;align-items: center;justify-content: space-between;padding: 17px;background: aquamarine;border-radius: 22px;">
+                        <a href="{% url 'log' %}"><h2>{{ request.user.username|slice:":1"|upper }}</h2></a></span>
+                    {% else %}
+                    <span><a href="{% url 'register' %}"><img src="{% static 'assets/user.svg' %}" alt="user-logo" /></a></span>
+                {% endif %}
+                    <span><a href="{% url 'view_cart' %}"><img src="{% static 'assets/shopping cart.svg' %}" alt="shopping-logo" /></a></span>
+                </div>
+                 <div class="icons">
+                    <div class="details">
+                        <div id="hover">
+                            <h1><img class="menu" src="{% static 'assets/menu.svg' %}" alt="menu_image" /></h1>
+                            <ul>
+                                <li>
+                                    <form class="form-main" action="">
+                                        <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
+                                        <input type="text" placeholder="search">
+                                    </form>
+                                </li>
+                                <li>
+                                    <span><a href="product.html"><img src="{% static 'assets/heart.svg' %}"
+                                                alt="heart-logo" /></a></span>
+                                    <span><a href="product.html"><img src="{% static 'assets/user.svg' %}" alt="user-logo" /></a></span>
+                                    <span><a href="product.html"><img src="{% static 'assets/shopping cart.svg' %}"
+                                                alt="shopping-logo" /></a></span>
+                                </li>
+                                <li><a href="product.html">Shop</a></li>
+                                <li><a href="product.html">Men</a></li>
+                                <li><a href="">Women</a></li>
+                                <li><a href="product.html">Combos</a></li>
+                                <li><a href="product.html">Joggers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div> 
+            </header>
+        </section>    
+</body>
+</html>

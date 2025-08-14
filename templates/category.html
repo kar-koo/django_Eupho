@@ -1,0 +1,331 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Euphoria | category</title>
+    <link
+      rel="icon"
+      type="image/svg"
+      sizes="32x32"
+      href="{% static 'assets/Logo.svg' %}"
+    />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css"
+    />
+
+  </head>
+
+  <body>
+    <header>
+      <h1 style="margin: 273px">
+        <a href="/"
+          ><img src="{% static 'assets/Logo.svg' %}" alt="logo-image"
+        /></a>
+      </h1>
+
+      <ul class="left">
+        <li><a class="category-link " href="{% url 'home' %}">Shop</a></li>
+        <li><a class="category-link" href="{% url 'category' 'men' %}">Men</a></li>
+        <li>
+          <a class="category-link" href="{% url 'category' 'women' %}">Women</a>
+        </li>
+        <li>
+          <a class="category-link" href="{% url 'category' 'combos' %}">Combos</a>
+        </li>
+        <li><a class="category-link" href="{% url 'category' 'joggers' %}">Joggers</a></li>
+      </ul>
+      <div class="center">
+        <form class="form" action="">
+          <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
+          <input type="text" placeholder="search" />
+        </form>
+      </div>
+      <div style="margin-right: 78px;" class="right">
+        <span
+          ><a href="/"
+            ><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a
+        ></span>
+        <span
+          ><a href="/"
+            ><img src="{% static 'assets/user.svg' %}" alt="user-logo" /></a
+        ></span>
+        <span
+          ><a href="/"
+            ><img
+              src="{% static 'assets/shopping cart.svg' %}"
+              alt="shopping-logo" /></a
+        ></span>
+      </div>
+      <div class="icons">
+        <div class="details">
+          <div id="hover">
+            <h1>
+              <img
+                class="menu"
+                src="{% static 'assets/menu.svg' %}"
+                alt="menu_image"
+              />
+            </h1>
+            <ul>
+              <li>
+                <form class="form-main" action="">
+                  <img
+                    src="{% static 'assets/search.svg' %}"
+                    alt="search-logo"
+                  />
+                  <input type="text" placeholder="search" />
+                </form>
+              </li>
+              <li>
+                <span
+                  ><a href="#"
+                    ><img
+                      src="{% static 'assets/heart.svg' %}"
+                      alt="heart-logo" /></a
+                ></span>
+                <span
+                  ><a href="#"
+                    ><img
+                      src="{% static 'assets/user.svg' %}"
+                      alt="user-logo" /></a
+                ></span>
+                <span
+                  ><a href="#"
+                    ><img
+                      src="{% static 'assets/shopping cart.svg' %}"
+                      alt="shopping-logo" /></a
+                ></span>
+              </li>
+              <li><a href="">Shop</a></li>
+              <li><a href="#">Men</a></li>
+              <li><a href="">Women</a></li>
+              <li><a href="#">Combos</a></li>
+              <li><a href="#">Joggers</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section id="main">
+      <section id="categores">
+        <section class="wrapper">
+          <span class="title">
+            <img
+              style="margin-top: 15px"
+              src="{% static 'assets/r.png' %}"
+              alt="title-image"
+            />
+            <h2 style="padding-top: 10px">{{category}}</h2>
+          </span>
+
+          <ul class="mens-main">
+            {% for product in products %}
+                    <li>
+                        <a href="{% url 'product' product.id %}"><img class="mens-image" src="{{ product.images.url }}" alt="mens-image" /></a>
+                        <span class="mens-more-information">
+                            <h3><a href="{% url 'product' product.id %}">{{ product.name }}</a></h3>
+                            <a href="{% url 'product' product.id %}"><img src="{% static 'assets/mens-arrow.svg' %}" class="arrow-men-womens"
+                                    alt="arrow-right" /></a>
+                        </span>
+                        <p><a class="explore" href="{% url 'product' product.id %}">Explore Now!</a></p>
+                    </li>
+                    {% endfor %}
+              </ul>          
+
+        </section>
+      </section>
+
+      <section id="footersecton">
+        <footer>
+          <section class="wrapper">
+            <div class="more-imformation">
+              <div class="box1">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>Need Help</h2>
+                  </li>
+                  <li class="footer-lists"><a href="/">Contact Us</a></li>
+                  <li class="footer-lists"><a href="/">Track Order</a></li>
+                  <li class="footer-lists">
+                    <a href="/">Returns & Refunds</a>
+                  </li>
+                  <li class="footer-lists"><a href="/">FAQs</a></li>
+                  <li class="footer-lists"><a href="/">Career</a></li>
+                </ul>
+              </div>
+              <div class="box2">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>Company</h2>
+                  </li>
+                  <li class="footer-lists"><a href="/">About Us</a></li>
+                  <li class="footer-lists"><a href="/">euphoria Blog</a></li>
+                  <li class="footer-lists"><a href="/">euphoriastan</a></li>
+                  <li class="footer-lists"><a href="/">Collaboration</a></li>
+                  <li class="footer-lists"><a href="/">Media</a></li>
+                </ul>
+              </div>
+              <div class="box3">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>More Info</h2>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/">Term and Conditions</a>
+                  </li>
+                  <li class="footer-lists"><a href="/">Privacy Policy</a></li>
+                  <li class="footer-lists"><a href="/">Shipping Policy</a></li>
+                  <li class="footer-lists"><a href="/">Sitemap</a></li>
+                </ul>
+              </div>
+              <div class="box4">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>Location</h2>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/">support@euphoria.in</a>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/">Eklingpura Chouraha, Ahmedabad Main Road</a>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/"
+                      >(NH 8- Near Mahadev Hotel) Udaipur, India- 313002</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="more-imformation">
+              <div class="app-store-list">
+                <div class="store-left">
+                  <span class="facebook"
+                    ><a href="https://www.facebook.com/" target="_blank"
+                      ><img
+                        src="{% static 'assets/facebook.svg' %}"
+                        alt="facebook" /></a
+                  ></span>
+                  <span class="instagram"
+                    ><a href="https://www.instagram.com/" target="_blank"
+                      ><img
+                        src="{% static 'assets/instagram.svg' %}"
+                        alt="instagram" /></a
+                  ></span>
+                  <span class="twitter"
+                    ><a href="https://www.linkedin.com/home" target="_blank"
+                      ><img
+                        src="{% static 'assets/twitter.svg' %}"
+                        alt="twitter" /></a
+                  ></span>
+                  <span class="linkdin"
+                    ><a href="https://in.linkedin.com/" target="_blank"
+                      ><img
+                        src="{% static 'assets/linkedin.svg' %}"
+                        alt="linkdin" /></a
+                  ></span>
+                </div>
+                <div class="store-right">
+                  <a href="/">
+                    <h2 class="download">Download The App</h2>
+                  </a>
+                  <a href="https://play.google.com/" target="_blank"
+                    ><img
+                      src="{% static 'assets/play_store.svg' %}"
+                      class="playstore"
+                      alt="playstore"
+                  /></a>
+                  <a href="https://www.apple.com/app-store/" target="_blank"
+                    ><img
+                      src="{% static 'assets/app_store.svg' %}"
+                      class="playstore"
+                      alt="app_store"
+                  /></a>
+                </div>
+              </div>
+            </div>
+            <hr
+              style="border: 1px solid #bebcbd; width: 100%; margin: 25px 0"
+            />
+            <div class="popular_category">
+              <a href="#footersecton">
+                <h2 style="color: azure">Popular Categories</h2>
+              </a>
+              <img
+                src="{% static 'assets/Icon.svg' %}"
+                id="toggleBtn"
+                alt="icon-image"
+              />
+            </div>
+            <div id="content">
+              <ul>
+                <li class="footer-heading">
+                  <h2>More Info</h2>
+                </li>
+                <li class="footer-lists">
+                  <a href="/">Term and Conditions</a>
+                </li>
+                <li class="footer-lists"><a href="/">Privacy Policy</a></li>
+                <li class="footer-lists"><a href="/">Shipping Policy</a></li>
+                <li class="footer-lists"><a href="/">Sitemap</a></li>
+              </ul>
+            </div>
+            <hr
+              style="border: 1px solid #bebcbd; width: 100%; margin: 25px 0"
+            />
+            <a href="/">
+              <p class="copyright">
+                Copyright © 2023 Euphoria Folks Pvt Ltd. All rights reserved.
+              </p>
+            </a>
+          </section>
+        </footer>
+      </section>
+    </section>
+   
+
+<style>
+  .category-link {
+    text-decoration: none;
+    color: #807D7E;
+  }
+  .active-category {
+    color: black;
+    font-weight: bold;
+  }
+</style>
+
+<script>
+  const links = document.querySelectorAll('.category-link');
+  const currentPath = window.location.pathname;
+
+  links.forEach(link => {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.add('active-category');
+    }
+  });
+</script>
+
+
+    <script>
+      var img = document.getElementById("toggleBtn");
+      var content = document.getElementById("content");
+      img.addEventListener("click", function () {
+        content.style.display =
+          content.style.display === "none" ? "block" : "none";
+        img.style.transform =
+          img.style.transform === "rotate(0deg)"
+            ? "rotate(180deg)"
+            : "rotate(0deg)";
+      });
+    </script>
+  </body>
+</html>

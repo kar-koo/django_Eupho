@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>Euphoria</title>
+    <link rel="icon" type="image/svg" sizes="32x32" href="{% static 'assets/Logo.svg' %}"><link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+
+  <style>
+    /* Basic Reset */
+
+    .wrapper{width: 90%; margin: 0 auto;max-width: 1280px;}
+
+.gallery {
+  display: flex;
+  overflow-x: scroll;
+  flex-wrap: wrap;
+  margin-top: 37px;
+}
+
+  </style>
+</head>
+<body>
+   {% include 'navbar.html' %}
+  <h1 class="gallery-title" style="padding-left: 40%;">Search Results for "{{ query }}"</h1>
+  <section class="wrapper">
+      <div class="gallery">
+      {% for product in results %}
+    <div class="gallery-item">
+        <a href="{% url 'product' product.id %}"><img src="{{ product.images.url }}" alt="{{ product.name }}"></a>
+        <h2></h2>
+    </div>
+
+    {% endfor %}
+  </div>
+
+  </section>
+
+  <section id="footersecton">
+        <footer>
+          <section class="wrapper">
+            <div class="more-imformation">
+              <div class="box1">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>Need Help</h2>
+                  </li>
+                  <li class="footer-lists"><a href="/">Contact Us</a></li>
+                  <li class="footer-lists"><a href="/">Track Order</a></li>
+                  <li class="footer-lists">
+                    <a href="/">Returns & Refunds</a>
+                  </li>
+                  <li class="footer-lists"><a href="/">FAQs</a></li>
+                  <li class="footer-lists"><a href="/">Career</a></li>
+                </ul>
+              </div>
+              <div class="box2">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>Company</h2>
+                  </li>
+                  <li class="footer-lists"><a href="/">About Us</a></li>
+                  <li class="footer-lists"><a href="/">euphoria Blog</a></li>
+                  <li class="footer-lists"><a href="/">euphoriastan</a></li>
+                  <li class="footer-lists"><a href="/">Collaboration</a></li>
+                  <li class="footer-lists"><a href="/">Media</a></li>
+                </ul>
+              </div>
+              <div class="box3">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>More Info</h2>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/">Term and Conditions</a>
+                  </li>
+                  <li class="footer-lists"><a href="/">Privacy Policy</a></li>
+                  <li class="footer-lists"><a href="/">Shipping Policy</a></li>
+                  <li class="footer-lists"><a href="/">Sitemap</a></li>
+                </ul>
+              </div>
+              <div class="box4">
+                <ul class="footer-information">
+                  <li class="footer-heading">
+                    <h2>Location</h2>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/">support@euphoria.in</a>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/">Eklingpura Chouraha, Ahmedabad Main Road</a>
+                  </li>
+                  <li class="footer-lists">
+                    <a href="/"
+                      >(NH 8- Near Mahadev Hotel) Udaipur, India- 313002</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="more-imformation">
+              <div class="app-store-list">
+                <div class="store-left">
+                  <span class="facebook"
+                    ><a href="https://www.facebook.com/" target="_blank"
+                      ><img
+                        src="{% static 'assets/facebook.svg' %}"
+                        alt="facebook" /></a
+                  ></span>
+                  <span class="instagram"
+                    ><a href="https://www.instagram.com/" target="_blank"
+                      ><img
+                        src="{% static 'assets/instagram.svg' %}"
+                        alt="instagram" /></a
+                  ></span>
+                  <span class="twitter"
+                    ><a href="https://www.linkedin.com/home" target="_blank"
+                      ><img
+                        src="{% static 'assets/twitter.svg' %}"
+                        alt="twitter" /></a
+                  ></span>
+                  <span class="linkdin"
+                    ><a href="https://in.linkedin.com/" target="_blank"
+                      ><img
+                        src="{% static 'assets/linkedin.svg' %}"
+                        alt="linkdin" /></a
+                  ></span>
+                </div>
+                <div class="store-right">
+                  <a href="/">
+                    <h2 class="download">Download The App</h2>
+                  </a>
+                  <a href="https://play.google.com/" target="_blank"
+                    ><img
+                      src="{% static 'assets/play_store.svg' %}"
+                      class="playstore"
+                      alt="playstore"
+                  /></a>
+                  <a href="https://www.apple.com/app-store/" target="_blank"
+                    ><img
+                      src="{% static 'assets/app_store.svg' %}"
+                      class="playstore"
+                      alt="app_store"
+                  /></a>
+                </div>
+              </div>
+            </div>
+            <hr
+              style="border: 1px solid #bebcbd; width: 100%; margin: 25px 0"
+            />
+            <div class="popular_category">
+              <a href="#footersecton">
+                <h2 style="color: azure">Popular Categories</h2>
+              </a>
+              <img
+                src="{% static 'assets/Icon.svg' %}"
+                id="toggleBtn"
+                alt="icon-image"
+              />
+            </div>
+            <div id="content">
+              <ul>
+                <li class="footer-heading">
+                  <h2>More Info</h2>
+                </li>
+                <li class="footer-lists">
+                  <a href="/">Term and Conditions</a>
+                </li>
+                <li class="footer-lists"><a href="/">Privacy Policy</a></li>
+                <li class="footer-lists"><a href="/">Shipping Policy</a></li>
+                <li class="footer-lists"><a href="/">Sitemap</a></li>
+              </ul>
+            </div>
+            <hr
+              style="border: 1px solid #bebcbd; width: 100%; margin: 25px 0"
+            />
+            <a href="/">
+              <p class="copyright">
+                Copyright © 2023 Euphoria Folks Pvt Ltd. All rights reserved.
+              </p>
+            </a>
+          </section>
+        </footer>
+      </section>
+
+</body>
+</html>
