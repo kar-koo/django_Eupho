@@ -1945,9 +1945,10 @@
 
 </head>
 <body>
+
+   {% include 'navbar.html' %}
   
   <section id="main">
-    {% include 'navbar.html' %}
     <!-- header closing -->
     <section id="spolight-about">
       <div class="more-details-main">
@@ -2318,8 +2319,27 @@
   .active-category {
     color: black;
     font-weight: bold;
+    
   }
 </style>
+
+<script>
+  // Get the current path from the URL
+  const currentPath = window.location.pathname;
+
+  // Get all menu links
+  const menuLinks = document.querySelectorAll('.menu-list');
+
+  // Loop through links and add 'active' class if href matches current path
+  menuLinks.forEach(link => {
+    const linkPath = link.getAttribute('href');
+
+    // Optional: match base paths (e.g., ignore trailing slashes)
+    if (linkPath === currentPath || linkPath === currentPath + '/') {
+      link.classList.add('active');
+    }
+  });
+</script>
 
 <script>
   const links = document.querySelectorAll('.category-link');
@@ -2414,6 +2434,8 @@
       }
     }
   </script>
+
+
 </body>
 
 </html>

@@ -1,79 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
-    {% load static %}
+{% load static %}
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
-    <link rel='stylesheet'href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
-    <link rel='stylesheet'href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background-color: #fff; padding: 15px 30px;
+      position: relative; z-index: 10;
+    }
+
+    .logo img { height: 40px; }
+
+    /* NAV LINKS */
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links li a {
+      color: #333; font-weight: 500;
+      padding: 8px 12px; transition: background 0.3s;
+    }
+    .nav-links li a.active {
+      background-color: #04AA6D; color: #fff;
+      border-radius: 5px; font-weight: bold;
+    }
+
+    /* SEARCH */
+    .center .form {
+      display: flex; align-items: center;
+      background-color: #f3f3f3;
+      padding: 5px 10px; border-radius: 20px;
+    }
+    .center .form input {
+      border: none; background: transparent; padding: 5px; outline: none;
+    }
+
+    /* RIGHT ICONS */
+    .right1 { display: flex; align-items: center; gap: 15px; }
+    .right img { width: 24px; height: 24px; }
+
+    .acc h2 {
+      margin: 0; font-size: 18px; color: #000;
+    }
+
+    /* HAMBURGER */
+    .hamburger { display: none; font-size: 28px; cursor: pointer; }
+
+    /* RESPONSIVE */
+    @media screen and (max-width: 768px) {
+      .nav-links, .center { display: none; }
+      .hamburger { display: block; }
+      .navbar.responsive .nav-links {
+        display: flex; flex-direction: column;
+        position: absolute; top: 70px; left: 0; width: 100%;
+        background-color: #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        padding: 20px; gap: 15px; z-index: 99;
+      }
+      .navbar.responsive .center {
+        display: block; margin-top: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
-        <section class="wrapper">
-            <header>
-               
-                <h1>
-                    <a href="/"><img src="{% static 'assets/Logo.svg' %}" alt="logo-image" /></a>
-                </h1>
+  <section class="wrapper">
+    <nav class="navbar" id="navbar">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="{% static 'assets/Logo.svg' %}" alt="Logo">
+      </div>
 
-                <ul class="left">
-                     <li><a class="menu-list active_menu">Shop</a></li>
-                    <li><a class="menu-list" href="{% url 'category' 'men' %}">Men</a></li> 
-                    <li><a class="menu-list" href="{% url 'category' 'women' %}">Women</a></li>
-                    <li><a class="menu-list" href="{% url 'category' 'combos' %}">Combos</a></li>
-                    <li><a class="menu-list" href="{% url 'category' 'joggers' %}">Joggers</a></li>  
-                </ul>
-                <div class="center">
-                   
-                      <form class="form" action="{% url 'search' %}" method="get">
-                        <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
-                        <input type="text" name="q" placeholder="Search">
-                    </form>
-                </div>
-                <div class="right">
-                      {% if request.user.is_authenticated %}
-                    <span><a href="{% url 'wishlist_view' %}"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a></span>
-                    {% else %}
-                    <span><a href="/"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a></span>
-                    {% endif %}
+      <!-- Nav Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a class="menu-list {% if request.path == '/' %}active{% endif %}" href="/">Shop</a></li>
+        <li><a class="menu-list" href="{% url 'category' 'men' %}">Men</a></li>
+        <li><a class="menu-list" href="{% url 'category' 'women' %}">Women</a></li>
+        <li><a class="menu-list" href="{% url 'category' 'combos' %}">Combos</a></li>
+        <li><a class="menu-list" href="{% url 'category' 'joggers' %}">Joggers</a></li>
+      </ul>
 
+      <!-- Search -->
+      <div class="center">
+        <form class="form" action="">
+          <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
+          <input type="text" placeholder="Search">
+        </form>
+      </div>
 
-                    {% if request.user.is_authenticated %}
-                    <span class="acc" style="display: flex;align-items: center;justify-content: space-between;padding: 17px;background: aquamarine;border-radius: 22px;">
-                        <a href="{% url 'log' %}"><h2>{{ request.user.username|slice:":1"|upper }}</h2></a></span>
-                    {% else %}
-                    <span><a href="{% url 'register' %}"><img src="{% static 'assets/user.svg' %}" alt="user-logo" /></a></span>
-                {% endif %}
-                    <span><a href="{% url 'view_cart' %}"><img src="{% static 'assets/shopping cart.svg' %}" alt="shopping-logo" /></a></span>
-                </div>
-                 <div class="icons">
-                    <div class="details">
-                        <div id="hover">
-                            <h1><img class="menu" src="{% static 'assets/menu.svg' %}" alt="menu_image" /></h1>
-                            <ul>
-                                <li>
-                                    <form class="form-main" action="">
-                                        <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
-                                        <input type="text" placeholder="search">
-                                    </form>
-                                </li>
-                                <li>
-                                    <span><a href="product.html"><img src="{% static 'assets/heart.svg' %}"
-                                                alt="heart-logo" /></a></span>
-                                    <span><a href="product.html"><img src="{% static 'assets/user.svg' %}" alt="user-logo" /></a></span>
-                                    <span><a href="product.html"><img src="{% static 'assets/shopping cart.svg' %}"
-                                                alt="shopping-logo" /></a></span>
-                                </li>
-                                <li><a href="product.html">Shop</a></li>
-                                <li><a href="product.html">Men</a></li>
-                                <li><a href="">Women</a></li>
-                                <li><a href="product.html">Combos</a></li>
-                                <li><a href="product.html">Joggers</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div> 
-            </header>
-        </section>    
+      <!-- Hamburger -->
+      <div class="hamburger" id="hamburger">&#9776;</div>
+
+      <!-- Right Side -->
+      <div class="right1">
+        {% if request.user.is_authenticated %}
+          <span><a href="{% url 'wishlist_view' %}"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a></span>
+          <span class="acc" style="display:flex;align-items:center;justify-content:center;padding:10px;background:aquamarine;border-radius:22px;">
+            <a href="{% url 'log' %}"><h2>{{ request.user.username|slice:":1"|upper }}</h2></a>
+          </span>
+        {% else %}
+          <span><a href="/"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a></span>
+          <span><a href="{% url 'register' %}"><img src="{% static 'assets/user.svg' %}" alt="user-logo" /></a></span>
+        {% endif %}
+        <span><a href="{% url 'view_cart' %}"><img src="{% static 'assets/shopping cart.svg' %}" alt="shopping-logo" /></a></span>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Scripts -->
+  <script>
+    // Active link highlight
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('.menu-list').forEach(link => {
+      if (link.getAttribute('href') === currentPath || link.getAttribute('href') + '/' === currentPath) {
+        link.classList.add('active');
+      }
+    });
+
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navbar = document.getElementById('navbar');
+    hamburger.addEventListener('click', () => {
+      navbar.classList.toggle('responsive');
+    });
+  </script>
 </body>
 </html>
